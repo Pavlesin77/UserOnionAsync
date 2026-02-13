@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+flask-smorest
+flask-migrate
+psycopg2-binary
+python-dotenv
+redis
+rq
+flask-jwt-extended
+pytest
