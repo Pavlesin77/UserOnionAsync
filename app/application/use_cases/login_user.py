@@ -1,5 +1,6 @@
 from werkzeug.security import check_password_hash
 from datetime import datetime, timezone
+from app.infrastructure.services.jwt_service import JWTService
 from app.infrastructure.services.audit_logger import create_audit_log
 
 
@@ -68,8 +69,8 @@ def login_user(user_data: dict, user_repo):
         action=f"Uspešan login"
     )
 
-    # 6. Generisanje JWT tokena
-    token = user_repo.generate_jwt(user)
+    # 6. Generisanje JWT tokena preko servisa
+    token = JWTService.generate(user)
 
     # 7. Vraćanje tokena i poruke
     return {
